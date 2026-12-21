@@ -710,7 +710,7 @@ html[data-phase="dusk"] .hero__status, html[data-phase="night"] .hero__status { 
 .phero__lead { max-width: 36em; font-size: clamp(1.02rem, .95rem + .3vw, 1.2rem); color: var(--on-dark); }
 .phero .btnrow { margin-top: 26px; }
 .phero--photo { padding-bottom: clamp(40px, 5vw, 64px); overflow: clip visible; z-index: 1; clip-path: inset(0 0 -140px); } /* the photo may hang over the next band; clipped sideways (no page overflow) and at the top (the glow) */
-.phero__photo { position: relative; z-index: 2; margin: 0 0 calc(-1 * clamp(56px, 7vw, 110px)); overflow: hidden; border-radius: var(--r-lg); border: 6px solid rgba(246, 240, 211, .08); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8); transform: rotate(1.2deg); }
+.phero__photo { position: relative; z-index: 2; margin: 0 0 calc(-1 * clamp(56px, 7vw, 110px)); overflow: hidden; border-radius: var(--r-lg); border: 6px solid #31371F; background: #31371F; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8); transform: rotate(1.2deg); } /* the rim is solid: the photo hangs over a cream band, where a see-through rim turned into a pale strip */
 .phero__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .phero--photo + .band, .phero--photo + section { padding-top: calc(var(--band-y) + 40px); }
 .phero__art { position: relative; min-height: 260px; display: grid; place-items: center; }
@@ -788,6 +788,7 @@ html[data-phase="dusk"] .hero__status, html[data-phase="night"] .hero__status { 
 .center-note { margin-top: 30px; text-align: center; font-family: var(--f-display); font-size: 1.4rem; color: var(--night); }
 .gallery3 { display: grid; gap: 16px; }
 @media (min-width: 56.25rem) { .gallery3 { grid-template-columns: 1.3fr 1fr 1fr; } .gallery3--two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 56.25rem) { .gallery3--even { grid-template-columns: repeat(3, 1fr); } }
 .gallery3 figure { margin: 0; }
 .gallery3 img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); box-shadow: var(--shadow); }
 .gallery3 figcaption { margin-top: 10px; font-size: .86rem; color: var(--mute); }
@@ -814,6 +815,20 @@ html[data-phase="dusk"] .hero__status, html[data-phase="night"] .hero__status { 
 }
 .framed { margin: 0; overflow: hidden; border-radius: var(--r-lg); border: 8px solid rgba(246, 240, 211, .07); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .7); }
 .framed img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.abt { padding-bottom: clamp(40px, 5vw, 72px); }
+.abt-shots { padding-block: clamp(36px, 4.4vw, 64px); }
+.abt__in { display: grid; gap: 28px; }
+.abt__copy .prose > :last-child { margin-bottom: 0; }
+.abt__copy .ataglance { margin-top: 22px; gap: 0; border-radius: var(--r); overflow: hidden; background: var(--paper); }
+.abt__copy .ataglance div { padding: 12px 18px; border-radius: 0; background: none; }
+.abt__copy .ataglance div + div { border-top: 1px solid rgba(31, 37, 20, .1); }
+.abt__photo { margin: 0; overflow: hidden; border-radius: var(--r); box-shadow: var(--shadow); }
+.abt__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 42%; }
+@media (min-width: 56.25rem) { /* the photo takes the exact height of the text beside it */
+  .abt__in { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: stretch; }
+  .abt__photo { position: relative; }
+  .abt__photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
 .ataglance { display: grid; gap: 10px; margin: 0; }
 .ataglance div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--paper); }
 .ataglance dt { font-family: var(--f-hand); text-transform: uppercase; letter-spacing: .06em; color: var(--wall); }
